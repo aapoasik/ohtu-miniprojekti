@@ -1,6 +1,6 @@
 class Book:
-    def __init__(self, id, key, title, author, year, publisher, address):
-        self.id = id
+    def __init__(self, book_id, key, title, author, year, publisher, address):
+        self.id = book_id
         self.key = key
         self.title = title
         self.author = author

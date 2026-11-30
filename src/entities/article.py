@@ -1,7 +1,7 @@
 class Article:
-    def __init__(self, id, key, title, author, year,
+    def __init__(self, article_id, key, title, author, year,
                  journal, pages, volume, month, doi):
-        self.id = id
+        self.id = article_id
         self.key = key
         self.title = title
         self.author = author
