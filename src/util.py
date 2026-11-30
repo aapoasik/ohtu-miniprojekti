@@ -1,3 +1,2 @@
 class UserInputError(Exception):
     pass
-
