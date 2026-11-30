@@ -327,11 +327,19 @@ def search_citation():
     selected_article = next(
     (article for article in results["articles"] if article.id == selected_article_id), None)
 
+    books_tags = {book.id: get_book_tags(book.id)
+        for book in results["books"]}
+    articles_tags = {article.id: get_article_tags(article.id)
+        for article in results["articles"]
+}
+
     return render_template("search_citation.html", query=query, **results,
         selected_book=selected_book,
         selected_book_id=selected_book_id,
         selected_article=selected_article,
-        selected_article_id=selected_article_id)
+        selected_article_id=selected_article_id,
+        books_tags=books_tags,
+        articles_tags=articles_tags)
 
 @app.route("/create_tag", methods=["POST"])
 def tag_creation():
