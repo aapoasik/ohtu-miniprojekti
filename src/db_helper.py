@@ -6,6 +6,9 @@ def reset_db():
     print("Clearing contents from table Books")
     db.session.execute(text("DELETE FROM Books"))
     db.session.execute(text("DELETE FROM Articles"))
+    db.session.execute(text("DELETE FROM Tags"))
+    db.session.execute(text("DELETE FROM BookTags"))
+    db.session.execute(text("DELETE FROM ArticleTags"))
     db.session.commit()
 
 def tables():
