@@ -31,15 +31,21 @@
     <select name="books_sort" onchange="this.form.submit()">
         <option value="title" {% if books_sort == "title" %}selected{% endif %}>Title</option>
         <option value="author" {% if books_sort == "author" %}selected{% endif %}>Author surname</option>
+        <option value="year" {% if books_sort == "year" %}selected{% endif %}>Publication year</option>
     </select>
 
-    <select name="books_order" onchange="this.form.submit()">
+<select name="books_order" onchange="this.form.submit()">
+    {% if books_sort == "year" %}
+        <option value="asc" {% if books_order == "asc" %}selected{% endif %}>Old → New</option>
+        <option value="desc" {% if books_order == "desc" %}selected{% endif %}>New → Old</option>
+    {% else %}
         <option value="asc" {% if books_order == "asc" %}selected{% endif %}>A-Ö</option>
         <option value="desc" {% if books_order == "desc" %}selected{% endif %}>Ö-A</option>
-    </select>
+    {% endif %}
+</select>
 
-    <input type="hidden" name="articles_sort" value="{{ articles_sort }}">
-    <input type="hidden" name="articles_order" value="{{ articles_order }}">
+<input type="hidden" name="articles_sort" value="{{ articles_sort }}">
+<input type="hidden" name="articles_order" value="{{ articles_order }}">
 </form>
 
 <ul>
@@ -94,12 +100,18 @@
     <select name="articles_sort" onchange="this.form.submit()">
         <option value="title" {% if articles_sort == "title" %}selected{% endif %}>Title</option>
         <option value="author" {% if articles_sort == "author" %}selected{% endif %}>Author surname</option>
+        <option value="year" {% if articles_sort == "year" %}selected{% endif %}>Publication year</option>
     </select>
 
     <select name="articles_order" onchange="this.form.submit()">
+    {% if articles_sort == "year" %}
+        <option value="asc" {% if articles_order == "asc" %}selected{% endif %}>Old → New</option>
+        <option value="desc" {% if articles_order == "desc" %}selected{% endif %}>New → Old</option>
+    {% else %}
         <option value="asc" {% if articles_order == "asc" %}selected{% endif %}>A-Ö</option>
         <option value="desc" {% if articles_order == "desc" %}selected{% endif %}>Ö-A</option>
-    </select>
+    {% endif %}
+</select>
 
     <input type="hidden" name="books_sort" value="{{ books_sort }}">
     <input type="hidden" name="books_order" value="{{ books_order }}">
