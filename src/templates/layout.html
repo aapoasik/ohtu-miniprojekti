@@ -7,8 +7,24 @@
       content="width=device-width, initial-scale=1, shrink-to-fit=no"
     />
     <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/main.css">
   </head>
   <body>
+    <div class="header">
+    <h1>References app</h1>
+  </div>
+  <div class="nav">
+    <nav>
+      <ul>
+        <li><a href="/search_citation">Search references</a></li>
+        <li><a href="/new_book">Create new book reference</a></li>
+        <li><a href="/new_article">Create new article reference</a></li>
+        <li><a href="/download">Download references as a BibTeX file</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="content">
     {% block body %}{% endblock %}
+  </div>
   </body>
 </html>
