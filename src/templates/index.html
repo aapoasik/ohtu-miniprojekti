@@ -3,9 +3,7 @@
 {% block title %} References manager {% endblock %}
 {% block body %}
 
-<h2>Citation app</h2>
-
-<h3>Manage tags</h3>
+<h2>Manage tags</h2>
 
 <form action="/create_tag" method="post">
     <input type="text" name="name" placeholder="New tag name" required>
@@ -23,7 +21,7 @@
     {% endfor %}
 </ul>
 
-<h3>Books</h3>
+<h2>Books</h2>
 
 <form action="/" method="get">
     <label>Sort books by:</label>
@@ -48,11 +46,12 @@
 <input type="hidden" name="articles_order" value="{{ articles_order }}">
 </form>
 
-<ul>
+<div class="books">
+    <ul>
     {% for book in books %}
     <li>
         <p>{{ book }}</p>
-<div>
+    <div>
     <strong>Tags:</strong>
 
     {% for tag in books_tags[book.id] %}
@@ -69,7 +68,7 @@
         {% endfor %}
         <button type="submit">Save tags</button>
     </form>
-</div>
+    </div>
 
         {% if selected_book and selected_book_id == book.id %}
             <div>
@@ -88,11 +87,12 @@
         <a href="/edit_book/{{ book.id }}">Edit</a> |
         <a href="/remove_book/{{ book.id }}">Delete</a> |
         <a href="/?book={{ book.id }}">View BibTeX</a>
-    </li>
     {% endfor %}
-</ul>
+    </li>
+    </ul>
+</div>
 
-<h3>Articles</h3>
+<h2>Articles</h2>
 
 <form action="/" method="get">
     <label>Sort articles by:</label>
@@ -116,9 +116,10 @@
     <input type="hidden" name="books_sort" value="{{ books_sort }}">
     <input type="hidden" name="books_order" value="{{ books_order }}">
 </form>
-
-<ul>
+    <ul>
     {% for article in articles %}
+    <div class="articles"></div>
+    <ul>
     <li>
         <p>{{ article }}</p>
 
@@ -163,20 +164,7 @@
         <a href="/remove_article/{{ article.id }}">Delete</a> |
         <a href="/?article={{ article.id }}">View BibTeX</a>
     </li>
+    </ul>
+</div>
     {% endfor %}
-</ul>
-
-<div>
-    <a href="/search_citation">Search citation</a>
-</div>
-<div>
-    <a href="/new_book">Create new book citation</a>
-</div>
-<div>
-    <a href="/new_article">Create new article citation</a>
-</div>
-
-<div>
-    <a href="/download">Download references as a BibTeX file</a>
-</div>
 {% endblock %}

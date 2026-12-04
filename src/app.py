@@ -5,9 +5,21 @@ from repositories.todo_repository import (get_books, get_articles, create_book,
                                           update_article, remove_book, remove_article, find_citation,
                                           get_tags, create_tag, delete_tag, get_book_tags, get_article_tags,
                                           set_book_tags, set_article_tags)
-from config import app, test_env
-import calendar
 
+import calendar
+from flask import (
+    redirect, render_template, request, jsonify,
+    flash, Flask, Response, url_for
+)
+from db_helper import reset_db
+from repositories.todo_repository import (
+    get_books, get_articles, create_book,
+    create_article, get_book, update_book, get_article,
+    update_article, remove_book, remove_article, find_citation,
+    get_tags, create_tag, delete_tag, get_book_tags, get_article_tags,
+    set_book_tags, set_article_tags
+)
+from config import app, test_env
 def get_surname(author):
     if not author or not author.strip():
         return ""
@@ -43,6 +55,7 @@ def index():
         (article for article in articles if article.id == selected_article_id),
         None)
 
+
     if books_sort == "year":
         books = sorted(
             books,
@@ -61,6 +74,7 @@ def index():
                 else book.title.casefold()
             ),
             reverse=(books_order == "desc"))
+
     if articles_sort == "year":
         articles = sorted(
             articles,
@@ -79,6 +93,24 @@ def index():
                 else article.title.casefold()
             ),
             reverse=(articles_order == "desc"))
+
+    books = sorted(
+        books,
+        key=lambda book: (
+            get_surname(book.author)
+            if books_sort == "author"
+            else book.title.casefold()
+        ),
+        reverse=books_order == "desc")
+
+    articles = sorted(
+        articles,
+        key=lambda article: (
+            get_surname(article.author)
+            if articles_sort == "author"
+            else article.title.casefold()
+        ),
+        reverse=articles_order == "desc")
 
     books_tags = {
         book.id: get_book_tags(book.id)
@@ -147,7 +179,9 @@ def article_creation():
     doi = request.form.get("doi")
 
     months = list(calendar.month_name[1:])
-    months_abbreviated = ["Sept." if month_name == "September" else f"{month_name[:3]}." if len(month_name) > 4 else month_name for month_name in months]
+    months_abbreviated = ["Sept." if month_name == "September"
+                        else f"{month_name[:3]}." if len(month_name) > 4
+                        else month_name for month_name in months]
 
     try:
         if not all([key, author, title, year, journal]):
@@ -162,7 +196,13 @@ def article_creation():
         if volume and not volume.isdigit():
             raise ValueError("Invalid volume")
 
-        if month and (not month.strip() or (month not in months and month not in months_abbreviated)):
+        if month and (not month.strip() or
+                      (month not in months and month not in months_abbreviated)):
+            raise ValueError("Invalid month")
+        
+        if month and (not month.strip() or
+        (month not in months and month not in months_abbreviated)):
+
             raise ValueError("Invalid month")
 
         if pages and (not pages.strip() or not any(page.isdigit() for page in pages)):
@@ -178,6 +218,7 @@ def article_creation():
     except Exception as error:
         flash(str(error))
         return redirect("/new_article")
+    return None
 
 @app.route("/edit_book/<int:book_id>", methods=["GET", "POST"])
 def edit_book(book_id):
@@ -206,9 +247,11 @@ def edit_book(book_id):
 
         except Exception as error:
             flash(str(error))
+
             return redirect(
                 url_for("edit_book", book_id=book_id, next_page=next_page)
-                )
+            )
+    return None
 
 @app.route("/edit_article/<int:article_id>", methods=["GET", "POST"])
 def edit_article(article_id):
@@ -290,6 +333,7 @@ def delete_book(book_id):
         if "continue" in request.form:
             remove_book(book_id)
         return redirect(next_page)
+    return None
 
 @app.route("/remove_article/<int:article_id>", methods=["GET", "POST"])
 def delete_article(article_id):
@@ -303,7 +347,7 @@ def delete_article(article_id):
         if "continue" in request.form:
             remove_article(article_id)
         return redirect(next_page)
-
+    return None
 @app.route("/download")
 def download():
     books = get_books()
@@ -336,7 +380,10 @@ def download():
 
 """
 
-    return Response(file_content, mimetype="application/x-bibtex", headers={"Content-Disposition": "attachment; filename=references.bib"})
+    return Response(file_content,
+                    mimetype="application/x-bibtex",
+                    headers={"Content-Disposition": "attachment; filename=references.bib"}
+                    )
 
 @app.route("/search_citation")
 def search_citation():
@@ -357,11 +404,19 @@ def search_citation():
     selected_article = next(
     (article for article in results["articles"] if article.id == selected_article_id), None)
 
+    books_tags = {book.id: get_book_tags(book.id)
+        for book in results["books"]}
+    articles_tags = {article.id: get_article_tags(article.id)
+        for article in results["articles"]
+}
+
     return render_template("search_citation.html", query=query, **results,
         selected_book=selected_book,
         selected_book_id=selected_book_id,
         selected_article=selected_article,
-        selected_article_id=selected_article_id)
+        selected_article_id=selected_article_id,
+        books_tags=books_tags,
+        articles_tags=articles_tags)
 
 @app.route("/create_tag", methods=["POST"])
 def tag_creation():

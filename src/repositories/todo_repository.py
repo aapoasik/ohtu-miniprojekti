@@ -1,5 +1,5 @@
-from config import db
 from sqlalchemy import text
+from config import db
 from entities.article import Article
 from entities.book import Book
 
@@ -146,9 +146,15 @@ def find_citation(query):
     like = "%" + query + "%"
     books_sql = text("""SELECT id, key, title, author, year, publisher, address
             FROM Books WHERE key
-             LIKE :cond OR title LIKE :cond OR author LIKE :cond 
-             OR year LIKE :cond OR publisher LIKE :cond OR address LIKE :cond
-             ORDER BY id DESC
+            LIKE :cond OR title LIKE :cond OR author LIKE :cond 
+            OR year LIKE :cond OR publisher LIKE :cond OR address LIKE :cond
+            OR EXISTS (
+            SELECT 1
+            FROM BookTags
+            JOIN Tags ON Tags.id = BookTags.tag_id
+            WHERE BookTags.book_id = Books.id
+            AND Tags.name LIKE :cond
+            ) ORDER BY id DESC
             """)
     books_result = db.session.execute(books_sql, {"cond": like}).fetchall()
     books = [
@@ -165,6 +171,12 @@ def find_citation(query):
                 LIKE :cond OR title LIKE :cond OR author LIKE :cond 
                 OR year LIKE :cond OR journal LIKE :cond OR pages LIKE :cond
                 OR volume LIKE :cond OR month LIKE :cond OR doi LIKE :cond
+                OR EXISTS (
+                SELECT 1
+                FROM ArticleTags
+                JOIN Tags ON Tags.id = ArticleTags.tag_id
+                WHERE ArticleTags.article_id = Articles.id
+                AND Tags.name LIKE :cond)
                 ORDER BY id DESC
                 """)
     articles_result = db.session.execute(articles_sql, {"cond": like}).fetchall()
