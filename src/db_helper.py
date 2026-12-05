@@ -3,12 +3,14 @@ from sqlalchemy import text
 from config import db, app
 
 def reset_db():
-    print("Clearing contents from table Books")
+    print("Clearing contents from tables")
     db.session.execute(text("DELETE FROM Books"))
     db.session.execute(text("DELETE FROM Articles"))
+    db.session.execute(text("DELETE FROM Miscs"))
     db.session.execute(text("DELETE FROM Tags"))
     db.session.execute(text("DELETE FROM BookTags"))
     db.session.execute(text("DELETE FROM ArticleTags"))
+    db.session.execute(text("DELETE FROM MiscTags"))
     db.session.commit()
 
 def tables():

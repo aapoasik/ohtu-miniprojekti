@@ -1,12 +1,12 @@
 {% extends "layout.html" %}
 
 {% block title %}
-Edit a book citation
+Edit book reference
 {% endblock %}
 
 {% block body %}
 
-<h2>Edit a citation</h2>
+<h2>Edit reference</h2>
 
 <form action="/edit_book/{{ book.id }}" method="post">
   {% with messages = get_flashed_messages() %}
