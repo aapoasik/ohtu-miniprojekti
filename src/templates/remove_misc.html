@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Remove miscellaneous reference
+{% endblock %}
+
+{% block body %}
+<h1>Remove a misc citation</h1>
+
+  <form action="/remove_misc/{{ misc.id }}" method="post">
+    <p>
+      Do you want to remove the miscellaneous reference?
+    </p>
+    {% if next_page %}
+    <input type="hidden" name="next_page" value="{{ next_page }}" />
+    {% else %}
+    <input type="hidden" name="next_page" value="/" />
+    {% endif %}
+    <input type="submit" name="continue" value="Continue" />
+    <input type="submit" name="cancel" value="Cancel" />
+  </form>
+{% endblock %}

@@ -95,6 +95,45 @@ Search for citation
 {% endfor %}
 </ul>
 {% endif %}
+
+<h4>Misc</h4>
+  
+{% if miscs %}
+<ul>
+{% for misc in miscs %}
+  <li>
+    <p>{{ misc }}</p>
+    <div>
+    <strong>Tags:</strong>
+    {% for tag in miscs_tags[misc.id] %}
+      <span>{{ tag.name }}</span>
+    {% endfor %}
+  </div>
+    {% if selected_misc and selected_misc_id == misc.id %}
+            <div>
+                <pre>
+@misc&#123;{{ misc.key }},
+    author = &#123;{{ misc.author }}&#125;,
+    title = &#123;{{ misc.title }}&#125;,
+    howpublished = &#123;{{ misc.howpublished }}&#125;,
+    month = &#123;{{ misc.month }}&#125;,
+    year = &#123;{{ misc.year }}&#125;,
+    note = &#123;{{ misc.note }}&#125;
+&#125;
+                </pre>
+            </div>
+        {% endif %}
+        <a href="/edit_misc/{{ misc.id }}">Edit</a> |
+        <a href="/remove_misc/{{ misc.id }}">Delete</a> |
+        <a href="/search_citation?query={{ query }}&misc={{ misc.id }}">View BibTeX</a>
+  </li>  
+{% endfor %}
+</ul>
+{% endif %}
+
+
+
+
 {% endif %}
 <div>
   <a href="/">Back</a>

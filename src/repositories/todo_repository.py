@@ -2,6 +2,7 @@ from sqlalchemy import text
 from config import db
 from entities.article import Article
 from entities.book import Book
+from entities.misc import Misc
 
 def get_books():
     result = db.session.execute(text("""
@@ -72,6 +73,38 @@ def get_articles():
         for article in articles
     ]
 
+def get_miscs():
+    result = db.session.execute(text("""
+        SELECT id, key, title, author, month, year, howpublished, note
+        FROM Miscs
+    """))
+
+    miscs = result.fetchall()
+
+    return [
+        Misc(
+            misc[0], misc[1], misc[2], misc[3],
+            misc[4], misc[5], misc[6], misc[7]
+        )
+        for misc in miscs
+    ]
+
+def create_misc(key, title, author, howpublished, month, year, note):
+    sql = text("""
+        INSERT INTO Miscs (key, title, author, month, year, howpublished, note)
+        VALUES (:key, :title, :author, :month, :year, :howpublished, :note)
+    """)
+    db.session.execute(sql, {
+        "key": key,
+        "title": title,
+        "author": author,
+        "month": month,
+        "year": year,
+        "howpublished": howpublished,
+        "note": note
+    })
+    db.session.commit() 
+
 def get_book(book_id):
     sql = text("""
             SELECT id, key, title, author, year, publisher, address
@@ -94,6 +127,32 @@ def update_book(book_id, key, title, author, year, publisher, address):
         "publisher": publisher,
         "address": address,
         "id": book_id
+        })
+    db.session.commit()
+
+def get_misc(misc_id):
+    sql = text("""
+            SELECT id, key, title, author, month, year, howpublished, note
+            FROM Miscs WHERE id = :id
+        """)
+    result = db.session.execute(sql, {"id": misc_id})
+    misc = result.fetchone()
+    return misc
+
+def update_misc(misc_id, key, title, author, month, year, howpublished, note):
+    sql = text("""
+            UPDATE Miscs SET key = :key, title = :title, author = :author, month = :month, year = :year, howpublished = :howpublished, note = :note
+            WHERE id = :id
+        """)
+    db.session.execute(sql, {
+        "key": key,
+        "author": author,
+        "title": title,
+        "month": month,
+        "year": year,
+        "howpublished": howpublished,
+        "note": note,
+        "id": misc_id
         })
     db.session.commit()
 
@@ -141,9 +200,19 @@ def remove_article(article_id):
             "id": article_id})
     db.session.commit()
 
+def remove_misc(misc_id):
+    sql = text("""
+            DELETE FROM Miscs WHERE id = :id
+            """)
+    db.session.execute(sql, {
+            "id": misc_id})
+    db.session.commit()
+
+
 def find_citation(query):
 
     like = "%" + query + "%"
+
     books_sql = text("""SELECT id, key, title, author, year, publisher, address
             FROM Books WHERE key
             LIKE :cond OR title LIKE :cond OR author LIKE :cond 
@@ -181,15 +250,42 @@ def find_citation(query):
                 """)
     articles_result = db.session.execute(articles_sql, {"cond": like}).fetchall()
 
-    articles = [Article(
+    articles = [
+        Article(
                 article[0], article[1], article[2], article[3],
                 article[4], article[5], article[6], article[7],
                 article[8], article[9]
             )
             for article in articles_result
         ]
+
+    miscs_sql = text("""SELECT id, key, title, author, month, year,
+                howpublished, note
+                FROM Miscs WHERE key
+                LIKE :cond OR title LIKE :cond OR author LIKE :cond 
+                OR year LIKE :cond OR month LIKE :cond OR howpublished LIKE :cond
+                OR note LIKE :cond
+                OR EXISTS (
+                SELECT 1
+                FROM MiscTags
+                JOIN Tags ON Tags.id = MiscTags.tag_id
+                WHERE MiscTags.misc_id = Miscs.id
+                AND Tags.name LIKE :cond)
+                ORDER BY id DESC
+                """)
+    miscs_result = db.session.execute(miscs_sql, {"cond": like}).fetchall()
+
+    miscs = [
+        Misc(
+                misc[0], misc[1], misc[2], misc[3],
+                misc[4], misc[5], misc[6], misc[7]
+            )
+            for misc in miscs_result
+        ]
+
     return {"books": books,
-        "articles": articles}
+        "articles": articles,
+        "miscs": miscs}
 
 def get_tags():
     sql = text("""
@@ -235,6 +331,10 @@ def delete_tag(tag_id):
         {"tag_id": tag_id}
     )
     db.session.execute(
+        text("DELETE FROM MiscTags WHERE tag_id = :tag_id"),
+        {"tag_id": tag_id}
+    )
+    db.session.execute(
         text("DELETE FROM Tags WHERE id = :tag_id"),
         {"tag_id": tag_id}
     )
@@ -274,6 +374,22 @@ def get_article_tags(article_id):
         for tag in result
     ]
 
+def get_misc_tags(misc_id):
+    sql = text("""
+        SELECT Tags.id, Tags.name
+        FROM Tags
+        JOIN MiscTags ON Tags.id = MiscTags.tag_id
+        WHERE MiscTags.misc_id = :misc_id
+        ORDER BY Tags.name
+    """)
+    result = db.session.execute(
+        sql, {"misc_id": misc_id}
+    ).fetchall()
+
+    return [
+        {"id": tag[0], "name": tag[1]}
+        for tag in result
+    ]
 
 def set_book_tags(book_id, tag_ids):
     db.session.execute(
@@ -305,6 +421,23 @@ def set_article_tags(article_id, tag_ids):
             SELECT :article_id, id FROM Tags WHERE id = :tag_id
         """), {
             "article_id": article_id,
+            "tag_id": tag_id
+        })
+
+    db.session.commit()
+
+def set_misc_tags(misc_id, tag_ids):
+    db.session.execute(
+        text("DELETE FROM MiscTags WHERE misc_id = :misc_id"),
+        {"misc_id": misc_id}
+    )
+
+    for tag_id in set(tag_ids):
+        db.session.execute(text("""
+            INSERT OR IGNORE INTO MiscTags (misc_id, tag_id)
+            SELECT :misc_id, id FROM Tags WHERE id = :tag_id
+        """), {
+            "misc_id": misc_id,
             "tag_id": tag_id
         })
 

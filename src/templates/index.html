@@ -3,7 +3,7 @@
 {% block title %} References manager {% endblock %}
 {% block body %}
 
-<h2>Citation app</h2>
+<h2>References manager</h2>
 
 <h3>Manage tags</h3>
 
@@ -140,8 +140,8 @@
     volume = &#123;{{ article.volume }}&#125;,
     number = &#123;{{ article.number }}&#125;,
     pages = &#123;{{ article.pages }}&#125;,
-    month = &#123;{{ article.month }}&#125;
-    doi = &#123;{{ article.doi }}&#125;,
+    month = &#123;{{ article.month }}&#125;,
+    doi = &#123;{{ article.doi }}&#125;
 &#125;
                 </pre>
             </div>
@@ -154,15 +154,84 @@
     {% endfor %}
 </ul>
 
+<h3>Miscellaneous</h3>
+
+<form action="/" method="get">
+    <label>Sort miscellaneous references by:</label>
+
+    <select name="miscs_sort" onchange="this.form.submit()">
+        <option value="title" {% if miscs_sort == "title" %}selected{% endif %}>Title</option>
+        <option value="author" {% if miscs_sort == "author" %}selected{% endif %}>Author surname</option>
+    </select>
+
+    <select name="miscs_order" onchange="this.form.submit()">
+        <option value="asc" {% if miscs_order == "asc" %}selected{% endif %}>A-Ö</option>
+        <option value="desc" {% if miscs_order == "desc" %}selected{% endif %}>Ö-A</option>
+    </select>
+
+    <input type="hidden" name="books_sort" value="{{ books_sort }}">
+    <input type="hidden" name="books_order" value="{{ books_order }}">
+</form>
+
+<ul>
+    {% for misc in miscs %}
+    <li>
+        <p>{{ misc }}</p>
+
 <div>
-    <a href="/search_citation">Search citation</a>
+    <strong>Tags:</strong>
+
+    {% for tag in miscs_tags[misc.id] %}
+        <span>{{ tag.name }}</span>
+    {% endfor %}
+
+    <form action="/set_misc_tags/{{ misc.id }}" method="post">
+        {% for tag in tags %}
+            <label>
+                <input type="checkbox" name="tag_ids" value="{{ tag.id }}"
+                {% if tag.id in miscs_tags[misc.id]|map(attribute='id')|list %}checked{% endif %}>
+                {{ tag.name }}
+            </label>
+        {% endfor %}
+        <button type="submit">Save tags</button>
+    </form>
+</div>
+
+        {% if selected_misc and selected_misc_id == misc.id %}
+            <div>
+                <pre>
+@misc&#123;{{ misc.key }},
+    author = &#123;{{ misc.author }}&#125;,
+    title = &#123;{{ misc.title }}&#125;,
+    howpublished = &#123;{{ misc.howpublished }}&#125;,
+    month = &#123;{{ misc.month }}&#125;,
+    journal = &#123;{{ misc.year }}&#125;,
+    note = &#123;{{ misc.note }}&#125;
+&#125;
+                </pre>
+            </div>
+        {% endif %}
+
+        <a href="/edit_misc/{{ misc.id }}">Edit</a> |
+        <a href="/remove_misc/{{ misc.id }}">Delete</a> |
+        <a href="/?misc={{ misc.id }}">View BibTeX</a>
+    </li>
+    {% endfor %}
+</ul>
+
+<div>
+    <a href="/search_citation">Search references</a>
 </div>
 <div>
-    <a href="/new_book">Create new book citation</a>
+    <a href="/new_book">Create a new book reference</a>
 </div>
 <div>
-    <a href="/new_article">Create new article citation</a>
+    <a href="/new_article">Create a new article reference</a>
 </div>
+<div>
+    <a href="/new_misc">Create a new miscellaneous reference</a>
+</div>
+
 
 <div>
     <a href="/download">Download references as a BibTeX file</a>
