@@ -22,47 +22,49 @@ Create a new article
 
   <div>
     <label for="key">Key:</label>
-    <input type="text" name="key" required>
-  </div>
-
-  <div>
-    <label for="author">Author:</label>
-    <input type="text" name="author" required>
-  </div>
-
-  <div>
-    <label for="title">Title:</label>
-    <input type="text" name="title" required>
-  </div>
-
-  <div>
-    <label for="year">Year:</label>
-    <input type="text" name="year" required>
-  </div>
-
-  <div>
-    <label for="journal">Journal:</label>
-    <input type="text" name="journal" required>
-  </div>
-
-  <div>
-    <label for="pages">Pages:</label>
-    <input type="text" name="pages">
-  </div>
-
-  <div>
-    <label for="volume">Volume:</label>
-    <input type="text" name="volume">
-  </div>
-
-  <div>
-    <label for="month">Month:</label>
-    <input type="text" name="month">
+    <input type="text" id="key" name="key" required>
   </div>
 
   <div>
     <label for="doi">DOI:</label>
-    <input type="text" name="doi">
+    <input type="text" id="doi" name="doi">
+    <button type="button" id="lookup-doi">Fetch article details</button>
+    <p id="doi-message"></p>
+  </div>
+
+  <div>
+    <label for="author">Author:</label>
+    <input type="text" id="author" name="author" required>
+  </div>
+
+  <div>
+    <label for="title">Title:</label>
+    <input type="text" id="title" name="title" required>
+  </div>
+
+  <div>
+    <label for="year">Year:</label>
+    <input type="text" id="year" name="year" required>
+  </div>
+
+  <div>
+    <label for="journal">Journal:</label>
+    <input type="text" id="journal" name="journal" required>
+  </div>
+
+  <div>
+    <label for="pages">Pages:</label>
+    <input type="text" id="pages" name="pages">
+  </div>
+
+  <div>
+    <label for="volume">Volume:</label>
+    <input type="text" id="volume" name="volume">
+  </div>
+
+  <div>
+    <label for="month">Month:</label>
+    <input type="text" id="month" name="month">
   </div>
 
   <br>
@@ -74,4 +76,48 @@ Create a new article
 <div>
   <a href="/">Back</a>
 </div>
+
+<script>
+document.getElementById("lookup-doi").addEventListener("click", async () => {
+    const doi = document.getElementById("doi").value.trim();
+    const message = document.getElementById("doi-message");
+
+    if (!doi) {
+        message.textContent = "Please enter a DOI.";
+        return;
+    }
+
+    message.textContent = "Fetching article details...";
+
+    try {
+        const response = await fetch("/lookup_doi", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ doi: doi })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not retrieve article details.");
+        }
+
+        document.getElementById("doi").value = data.doi || doi;
+        document.getElementById("author").value = data.author || "";
+        document.getElementById("title").value = data.title || "";
+        document.getElementById("year").value = data.year || "";
+        document.getElementById("journal").value = data.journal || "";
+        document.getElementById("pages").value = data.pages || "";
+        document.getElementById("volume").value = data.volume || "";
+        document.getElementById("month").value = data.month || "";
+
+        message.textContent = "Article details fetched successfully!";
+    } catch (error) {
+        message.textContent = error.message;
+    }
+});
+</script>
+
 {% endblock %}
