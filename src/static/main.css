@@ -2,13 +2,13 @@ body {
   margin: auto;
   max-width: 50em;
   font-family: Roboto, sans-serif;
-  color:  steelblue;
+  color:  #18222c;
   background-color: whitesmoke;
 }
 
-header {
-  background-color: black;
-  color: #18222C;
+.header {
+  background-color: #e8f0f5;
+  color: #1F445C;
   padding: 1em;
   margin: 0.5em 0;
 }
