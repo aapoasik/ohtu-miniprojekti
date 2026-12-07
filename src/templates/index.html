@@ -87,8 +87,8 @@
         <a href="/edit_book/{{ book.id }}">Edit</a> |
         <a href="/remove_book/{{ book.id }}">Delete</a> |
         <a href="/?book={{ book.id }}">View BibTeX</a>
-    {% endfor %}
     </li>
+    {% endfor %}
     </ul>
 </div>
 
@@ -163,7 +163,7 @@
         <a href="/remove_article/{{ article.id }}">Delete</a> |
         <a href="/?article={{ article.id }}">View BibTeX</a>
     </li>
+    {% endfor %}
     </ul>
 </div>
-    {% endfor %}
 {% endblock %}
