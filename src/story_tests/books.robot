@@ -50,7 +50,7 @@ After deleting a book citation, it is not displayed on the front page anymore
     Fill Text  [name="publisher"]  Example Publishing
     Click  button >> text=Create
     Click  text=Delete
-    Get Text  body  *=  Do you want to remove book reference?
+    Get Text  body  *=  Do you want to remove the book reference?
     Click  input[name="continue"]
     ${page_text}=  Get Text  body
     Should Not Contain  ${page_text}  Introduction to Programming
