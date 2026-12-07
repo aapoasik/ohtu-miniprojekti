@@ -50,7 +50,7 @@ After deleting an article citation, it is not displayed on the front page anymor
     Fill Text  [name="journal"]  Journal of Computer Science
     Click  button >> text=Create
     Click  text=Delete
-    Get Text  body  *=  Do you want to remove article citation?
+    Get Text  body  *=  Do you want to remove article reference?
     Click  input[name="continue"]
     ${page_text}=  Get Text  body
     Should Not Contain  ${page_text}  Introduction to Artificial Intelligence
