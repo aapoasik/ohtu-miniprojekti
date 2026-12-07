@@ -21,7 +21,7 @@ Adding a misc citation with only a key is allowed
     Click  text=Create a new miscellaneous reference
     Fill Text  [name="key"]  ExampleKey
     Click  button >> text=Create
-    Get Url  ==  ${HOME_URL}
+    Get Url  ==  ${HOME_URL}/
 
 Adding a misc citation with only author is allowed
     Go To  ${HOME_URL}
@@ -33,7 +33,8 @@ Adding a misc citation with only author is allowed
 Adding a misc with an invalid month is not allowed
     Go To  ${HOME_URL}
     Click  text=Create a new miscellaneous reference
-    Fill Text  [name="title"]  Example title
+    Fill Text  [name="key"]  ExampleKey
+    Fill Text  [name="author"]  Example author
     Fill Text  [name="month"]  InvalidMonth
     Click  button >> text=Create
     Get Text  body  *=  Invalid month

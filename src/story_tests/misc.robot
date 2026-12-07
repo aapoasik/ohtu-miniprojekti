@@ -38,7 +38,7 @@ After deleting a misc citation, it is not displayed on the front page anymore
     Create Test Misc
     Click  button >> text=Create
     Click  text=Delete
-    Get Text  body  *=  Do you want to remove the misc reference?
+    Get Text  body  *=  Do you want to remove the miscellaneuos reference?
     Click  input[name="continue"]
     ${page_text}=  Get Text  body
     Should Not Contain  ${page_text}  Example author
