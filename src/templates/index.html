@@ -56,9 +56,9 @@
     <div>
     <strong>Tags:</strong>
 
-    {% for tag in books_tags[book.id] %}
-        <span>{{ tag.name }}</span>
-    {% endfor %}
+        {% for tag in books_tags[book.id] %}
+            <span>{{ tag.name }}</span>
+        {% endfor %}
 
     <form action="/set_book_tags/{{ book.id }}" method="post">
         {% for tag in tags %}
@@ -127,9 +127,9 @@
 <div>
     <strong>Tags:</strong>
 
-    {% for tag in articles_tags[article.id] %}
-        <span>{{ tag.name }}</span>
-    {% endfor %}
+        {% for tag in articles_tags[article.id] %}
+            <span>{{ tag.name }}</span>
+        {% endfor %}
 
     <form action="/set_article_tags/{{ article.id }}" method="post">
         {% for tag in tags %}
@@ -165,6 +165,7 @@
         <a href="/remove_article/{{ article.id }}">Delete</a> |
         <a href="/?article={{ article.id }}">View BibTeX</a>
       </li>
+    {% endfor %}
 </ul>
 
 <h3>Miscellaneous</h3>
@@ -194,9 +195,9 @@
 <div>
     <strong>Tags:</strong>
 
-    {% for tag in miscs_tags[misc.id] %}
-        <span>{{ tag.name }}</span>
-    {% endfor %}
+        {% for tag in miscs_tags[misc.id] %}
+            <span>{{ tag.name }}</span>
+        {% endfor %}
 
     <form action="/set_misc_tags/{{ misc.id }}" method="post">
         {% for tag in tags %}
