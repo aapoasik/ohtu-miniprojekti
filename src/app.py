@@ -12,17 +12,19 @@ from config import app, test_env
 import calendar
 from flask import (
     redirect, render_template, request, jsonify,
-    flash, Flask, Response, url_for
-)
+    flash, Flask, Response, url_for)
+
 from db_helper import reset_db
 from repositories.todo_repository import (
     get_books, get_articles, create_book,
     create_article, get_book, update_book, get_article,
     update_article, remove_book, remove_article, find_citation,
     get_tags, create_tag, delete_tag, get_book_tags, get_article_tags,
-    set_book_tags, set_article_tags
-)
+    set_book_tags, set_article_tags)
+
 from config import app, test_env
+from doi_service import lookup_doi, DOILookupError
+
 def get_surname(author):
     if not author or not author.strip():
         return ""
@@ -174,7 +176,21 @@ def new():
 @app.route("/new_article")
 def new_article():
     return render_template("new_article.html")
+@app.route("/lookup_doi", methods=["POST"])
+def doi_lookup():
+    data = request.get_json(silent=True) or {}
+    doi = data.get("doi", "")
 
+    try:
+        if not isinstance(doi, str) or not doi.strip():
+            raise DOILookupError("Please enter a DOI")
+
+        article_data = lookup_doi(doi)
+        return jsonify(article_data)
+
+    except DOILookupError as error:
+        return jsonify({"error": str(error)}), 400
+      
 @app.route("/new_misc")
 def new_misc():
     return render_template("new_misc.html")

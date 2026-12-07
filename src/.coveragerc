@@ -1,0 +1,11 @@
+[run]
+source =
+    repositories
+    entities
+    app
+    db_helper
+
+omit =
+    */tests/*
+    */story_test/*
+    */__init__.py

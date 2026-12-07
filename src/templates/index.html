@@ -89,8 +89,8 @@
         <a href="/edit_book/{{ book.id }}">Edit</a> |
         <a href="/remove_book/{{ book.id }}">Delete</a> |
         <a href="/?book={{ book.id }}">View BibTeX</a>
-    {% endfor %}
     </li>
+    {% endfor %}
     </ul>
 </div>
 
@@ -118,10 +118,9 @@
     <input type="hidden" name="books_sort" value="{{ books_sort }}">
     <input type="hidden" name="books_order" value="{{ books_order }}">
 </form>
+<div class="articles">
     <ul>
     {% for article in articles %}
-    <div class="articles"></div>
-    <ul>
     <li>
         <p>{{ article }}</p>
 
@@ -165,8 +164,7 @@
         <a href="/edit_article/{{ article.id }}">Edit</a> |
         <a href="/remove_article/{{ article.id }}">Delete</a> |
         <a href="/?article={{ article.id }}">View BibTeX</a>
-    </li>
-    {% endfor %}
+      </li>
 </ul>
 
 <h3>Miscellaneous</h3>
@@ -251,5 +249,4 @@
 <div>
     <a href="/download">Download references as a BibTeX file</a>
 </div>
-    {% endfor %}
 {% endblock %}
