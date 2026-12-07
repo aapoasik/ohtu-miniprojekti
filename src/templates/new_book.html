@@ -1,12 +1,12 @@
 {% extends "layout.html" %}
 
 {% block title %}
-Create a new citation
+Create a new book reference
 {% endblock %}
 
 {% block body %}
 
-<h2>Create a citation</h2>
+<h2>Create a book reference</h2>
 
 <form action="/create_book" method="post">
   {% with messages = get_flashed_messages() %}

@@ -21,6 +21,17 @@ CREATE TABLE Articles (
   doi TEXT
   );
 
+CREATE TABLE Miscs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  key TEXT,
+  title TEXT,
+  month TEXT,
+  year TEXT,
+  author TEXT,
+  howpublished TEXT,
+  note TEXT
+  );
+
   CREATE TABLE Tags (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL UNIQUE
@@ -39,5 +50,13 @@ CREATE TABLE ArticleTags (
   tag_id INTEGER NOT NULL,
   PRIMARY KEY (article_id, tag_id),
   FOREIGN KEY (article_id) REFERENCES Articles(id) ON DELETE CASCADE,
+  FOREIGN KEY (tag_id) REFERENCES Tags(id) ON DELETE CASCADE
+);
+
+CREATE TABLE MiscTags (
+  misc_id INTEGER NOT NULL,
+  tag_id INTEGER NOT NULL,
+  PRIMARY KEY (misc_id, tag_id),
+  FOREIGN KEY (misc_id) REFERENCES Miscs(id) ON DELETE CASCADE,
   FOREIGN KEY (tag_id) REFERENCES Tags(id) ON DELETE CASCADE
 );

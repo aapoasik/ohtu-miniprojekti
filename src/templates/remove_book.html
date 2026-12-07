@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 
 {% block title %}
-Remove a book citation
+Remove a book reference
 {% endblock %}
 
 {% block body %}
@@ -9,7 +9,7 @@ Remove a book citation
 
   <form action="/remove_book/{{ book.id }}" method="post">
     <p>
-      Do you want to remove book citation?
+      Do you want to remove the book reference?
     </p>
     {% if next_page %}
     <input type="hidden" name="next_page" value="{{ next_page }}" />
