@@ -8,6 +8,6 @@
 
 [Linkki definition of doneen](https://github.com/aapoasik/ohtu-miniprojekti/blob/main/dod.md)
 
-[Sprintien 1 ja 2 retrospektiivi](https://github.com/aapoasik/ohtu-miniprojekti/blob/main/retro.md)
+[Sprintien 1, 2 ja 3 retrospektiivi](https://github.com/aapoasik/ohtu-miniprojekti/blob/main/retro.md)
 
 [Lisenssi : MIT](https://github.com/aapoasik/ohtu-miniprojekti/blob/main/LICENSE.md)
