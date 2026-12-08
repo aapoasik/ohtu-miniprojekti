@@ -7,7 +7,7 @@ Test Setup       Reset Todos
 *** Test Cases ***
 Assign a tag for book citation
     Go To  ${HOME_URL}
-    Click  text=Create a new book reference
+    Click  text=Create new book reference
     Fill Text  [name="key"]  Doe2024
     Fill Text  [name="author"]  Jane Doe
     Fill Text  [name="title"]  Introduction to Programming
@@ -22,7 +22,7 @@ Assign a tag for book citation
 
 Assign a tag for article citation
     Go To  ${HOME_URL}
-    Click  text=Create a new article reference
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to Artificial Intelligence
