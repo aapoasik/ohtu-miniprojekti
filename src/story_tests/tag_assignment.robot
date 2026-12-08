@@ -37,7 +37,7 @@ Assign a tag for article citation
 
 Assign a tag for misc citation
     Go To  ${HOME_URL}
-    Click  text=Create a new miscellaneous reference
+    Click  text=Create new miscellaneous reference
     Fill Text  [name="key"]  ExampleKey
     Fill Text  [name="author"]  Example author
     Click  button >> text=Create
