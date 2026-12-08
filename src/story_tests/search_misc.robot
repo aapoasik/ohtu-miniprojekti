@@ -71,7 +71,7 @@ No matching misc citation found
 *** Keywords ***
 Create Test Misc
     Go To  ${HOME_URL}
-    Click  text=Create a new miscellaneous reference
+    Click  text=Create new miscellaneous reference
     Fill Text  [name="key"]  ExampleKey
     Fill Text  [name="author"]  Example author
     Fill Text  [name="title"]  Example title

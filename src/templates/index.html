@@ -167,8 +167,9 @@
       </li>
     {% endfor %}
 </ul>
+</div>
 
-<h3>Miscellaneous</h3>
+<h2>Miscellaneous</h2>
 
 <form action="/" method="get">
     <label>Sort miscellaneous references by:</label>
@@ -187,6 +188,7 @@
     <input type="hidden" name="books_order" value="{{ books_order }}">
 </form>
 
+<div class="misc">
 <ul>
     {% for misc in miscs %}
     <li>
@@ -232,22 +234,6 @@
     </li>
     {% endfor %}
 </ul>
-
-<div>
-    <a href="/search_citation">Search references</a>
-</div>
-<div>
-    <a href="/new_book">Create a new book reference</a>
-</div>
-<div>
-    <a href="/new_article">Create a new article reference</a>
-</div>
-<div>
-    <a href="/new_misc">Create a new miscellaneous reference</a>
 </div>
 
-
-<div>
-    <a href="/download">Download references as a BibTeX file</a>
-</div>
 {% endblock %}
