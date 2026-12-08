@@ -7,7 +7,7 @@ Test Setup       Reset Todos
 *** Test Cases ***
 Adding an article with only spaces in the author field is not allowed
     Go To  ${HOME_URL}
-    Click  text=Create new article citation
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  ${SPACE * 3}
     Fill Text  [name="title"]  Introduction to AI
@@ -18,7 +18,7 @@ Adding an article with only spaces in the author field is not allowed
 
 Adding an article with an invalid year is not allowed
     Go To  ${HOME_URL}
-    Click  text=Create new article citation
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to AI
@@ -29,7 +29,7 @@ Adding an article with an invalid year is not allowed
 
 Adding an article with an invalid month is not allowed
     Go To  ${HOME_URL}
-    Click  text=Create new article citation
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to AI
@@ -41,7 +41,7 @@ Adding an article with an invalid month is not allowed
 
 Adding an article with an invalid volume is not allowed
     Go To  ${HOME_URL}
-    Click  text=Create new article citation
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to AI
@@ -53,7 +53,7 @@ Adding an article with an invalid volume is not allowed
 
 Adding an article with an invalid DOI is not allowed
     Go To  ${HOME_URL}
-    Click  text=Create new article citation
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to AI
@@ -65,7 +65,7 @@ Adding an article with an invalid DOI is not allowed
 
 Adding an article with invalid pages is not allowed
     Go To  ${HOME_URL}
-    Click  text=Create new article citation
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to AI
@@ -74,3 +74,14 @@ Adding an article with invalid pages is not allowed
     Fill Text  [name="pages"]  Invalid pages
     Click  button >> text=Create
     Get Text  body  *=  Invalid pages
+
+Adding an article without optional fields is allowed
+    Go To  ${HOME_URL}
+    Click  text=Create new article reference
+    Fill Text  [name="key"]  Smith2024
+    Fill Text  [name="author"]  John Smith
+    Fill Text  [name="title"]  Introduction to AI
+    Fill Text  [name="year"]  2024
+    Fill Text  [name="journal"]  Journal of Computer Science
+    Click  button >> text=Create
+    Get Text  body  *=  Introduction to AI

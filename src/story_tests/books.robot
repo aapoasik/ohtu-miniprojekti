@@ -6,27 +6,16 @@ Test Setup       Reset Todos
 
 *** Test Cases ***
 After adding a book citation, it is displayed on the front page
-    Go To  ${HOME_URL}
-    Click  text=Create new book citation
-    Fill Text  [name="key"]  Doe2024
-    Fill Text  [name="author"]  Jane Doe
-    Fill Text  [name="title"]  Introduction to Programming
-    Fill Text  [name="year"]  2024
-    Fill Text  [name="publisher"]  Example Publishing
+    Create Test Book
     Click  button >> text=Create
     Get Text  body  *=  Introduction to Programming
     Get Text  body  *=  Jane Doe
     Get Text  body  *=  2024
     Get Text  body  *=  Example Publishing
+    Get Text  body  *=  Example address
 
 After editing a book citation, it is displayed on the front page
-    Go To  ${HOME_URL}
-    Click  text=Create new book citation
-    Fill Text  [name="key"]  Doe2024
-    Fill Text  [name="author"]  Jane Doe
-    Fill Text  [name="title"]  Introduction to Programming
-    Fill Text  [name="year"]  2024
-    Fill Text  [name="publisher"]  Example Publishing
+    Create Test Book
     Click  button >> text=Create
     Click  text=Edit
     Fill Text  [name="key"]  Updated key
@@ -39,18 +28,24 @@ After editing a book citation, it is displayed on the front page
     Get Text  body  *=  Updated author
     Get Text  body  *=  2025
     Get Text  body  *=  Updated publisher
+    Get Text  body  *=  Example address
 
 After deleting a book citation, it is not displayed on the front page anymore
-    Go To  ${HOME_URL}
-    Click  text=Create new book citation
-    Fill Text  [name="key"]  Doe2024
-    Fill Text  [name="author"]  Jane Doe
-    Fill Text  [name="title"]  Introduction to Programming
-    Fill Text  [name="year"]  2024
-    Fill Text  [name="publisher"]  Example Publishing
+    Create Test Book
     Click  button >> text=Create
     Click  text=Delete
     Get Text  body  *=  Do you want to remove the book reference?
     Click  input[name="continue"]
     ${page_text}=  Get Text  body
     Should Not Contain  ${page_text}  Introduction to Programming
+
+*** Keywords ***
+Create Test Book
+    Go To  ${HOME_URL}
+    Click  text=Create new book reference
+    Fill Text  [name="key"]  Doe2024
+    Fill Text  [name="author"]  Jane Doe
+    Fill Text  [name="title"]  Introduction to Programming
+    Fill Text  [name="year"]  2024
+    Fill Text  [name="publisher"]  Example Publishing
+    Fill Text  [name="address"]  Example address

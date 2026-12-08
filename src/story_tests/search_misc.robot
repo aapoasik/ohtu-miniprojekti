@@ -61,6 +61,13 @@ Found result by note
     Click  input[type="submit"]
     Get Text  body  *=  Example title
 
+No matching misc citation found
+    Go To  ${HOME_URL}/search_citation
+    Fill Text  [name="query"]  No citation found
+    Click  input[type="submit"]
+    ${page_text} =  Get Text  body
+    Should Not Contain  ${page_text}  No citation found
+
 *** Keywords ***
 Create Test Misc
     Go To  ${HOME_URL}
