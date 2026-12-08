@@ -46,7 +46,7 @@ After deleting a misc citation, it is not displayed on the front page anymore
 *** Keywords ***
 Create Test Misc
     Go To  ${HOME_URL}
-    Click  text=Create a new miscellaneous reference
+    Click  text=Create new miscellaneous reference
     Fill Text  [name="key"]  ExampleKey
     Fill Text  [name="author"]  Example author
     Fill Text  [name="title"]  Example title
