@@ -26,6 +26,10 @@ After editing an article citation, it is displayed on the front page
     Fill Text  [name="title"]  Updated title
     Fill Text  [name="year"]  2025
     Fill Text  [name="journal"]  Updated journal
+    Fill Text  [name="month"]  March
+    Fill Text  [name="volume"]  345
+    Fill Text  [name="pages"]  10--15
+    Fill Text  [name="doi"]  10.456/xyz
     Click  button >> text=Save
     Get Text  body  *=  Updated title
     Get Text  body  *=  Updated author
