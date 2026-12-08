@@ -98,7 +98,7 @@ No matching article citation found
 *** Keywords ***
 Create Test Article
     Go to  ${HOME_URL}
-    Click  text=Create new article citation
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to Artificial Intelligence

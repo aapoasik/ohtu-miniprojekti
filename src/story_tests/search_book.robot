@@ -68,7 +68,7 @@ No matching book citation found
 *** Keywords ***
 Create Test Book
     Go To  ${HOME_URL}
-    Click  text=Create new book citation
+    Click  text=Create new book reference
     Fill Text  [name="key"]  Doe2024
     Fill Text  [name="author"]  Jane Doe
     Fill Text  [name="title"]  Introduction to Programming
