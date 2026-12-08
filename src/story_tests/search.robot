@@ -22,7 +22,7 @@ Found results for articles, books and misc
 *** Keywords ***
 Create Test Book
     Go To  ${HOME_URL}
-    Click  text=Create a new book reference
+    Click  text=Create new book reference
     Fill Text  [name="key"]  Doe2024
     Fill Text  [name="author"]  Jane Doe
     Fill Text  [name="title"]  Introduction to Programming
@@ -31,7 +31,7 @@ Create Test Book
 
 Create Test Article
     Go to  ${HOME_URL}
-    Click  text=Create a new article reference
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to Artificial Intelligence
@@ -40,7 +40,7 @@ Create Test Article
 
 Create Test Misc
     Go To  ${HOME_URL}
-    Click  text=Create a new miscellaneous reference
+    Click  text=Create new miscellaneous reference
     Fill Text  [name="key"]  ExampleKey
     Fill Text  [name="author"]  Example author
     Fill Text  [name="title"]  Introduction to Database
