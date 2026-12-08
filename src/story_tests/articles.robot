@@ -7,7 +7,7 @@ Test Setup       Reset Todos
 *** Test Cases ***
 After adding an article citation, it is displayed on the front page
     Go To  ${HOME_URL}
-    Click  text=Create new article citation
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to Artificial Intelligence
@@ -21,7 +21,7 @@ After adding an article citation, it is displayed on the front page
 
 After editing an article citation, it is displayed on the front page
     Go To  ${HOME_URL}
-    Click  text=Create new article citation
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to Artificial Intelligence
@@ -42,7 +42,7 @@ After editing an article citation, it is displayed on the front page
 
 After deleting an article citation, it is not displayed on the front page anymore
     Go To  ${HOME_URL}
-    Click  text=Create new article citation
+    Click  text=Create new article reference
     Fill Text  [name="key"]  Smith2024
     Fill Text  [name="author"]  John Smith
     Fill Text  [name="title"]  Introduction to Artificial Intelligence

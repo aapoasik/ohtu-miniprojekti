@@ -7,7 +7,7 @@ Test Setup       Reset Todos
 *** Test Cases ***
 After adding a book citation, it is displayed on the front page
     Go To  ${HOME_URL}
-    Click  text=Create new book citation
+    Click  text=Create new book reference
     Fill Text  [name="key"]  Doe2024
     Fill Text  [name="author"]  Jane Doe
     Fill Text  [name="title"]  Introduction to Programming
@@ -21,7 +21,7 @@ After adding a book citation, it is displayed on the front page
 
 After editing a book citation, it is displayed on the front page
     Go To  ${HOME_URL}
-    Click  text=Create new book citation
+    Click  text=Create new book reference
     Fill Text  [name="key"]  Doe2024
     Fill Text  [name="author"]  Jane Doe
     Fill Text  [name="title"]  Introduction to Programming
@@ -42,7 +42,7 @@ After editing a book citation, it is displayed on the front page
 
 After deleting a book citation, it is not displayed on the front page anymore
     Go To  ${HOME_URL}
-    Click  text=Create new book citation
+    Click  text=Create new book reference
     Fill Text  [name="key"]  Doe2024
     Fill Text  [name="author"]  Jane Doe
     Fill Text  [name="title"]  Introduction to Programming
