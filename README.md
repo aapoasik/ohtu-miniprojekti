@@ -11,3 +11,5 @@
 [Sprintien 1, 2 ja 3 retrospektiivi](https://github.com/aapoasik/ohtu-miniprojekti/blob/main/retro.md)
 
 [Lisenssi : MIT](https://github.com/aapoasik/ohtu-miniprojekti/blob/main/LICENSE.md)
+
+[Loppuraportti](https://github.com/aapoasik/ohtu-miniprojekti/blob/main/raportti.md)
